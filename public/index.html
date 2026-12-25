@@ -30,7 +30,7 @@ input[type=text]{width:100%;font-size:1.1rem;padding:12px;border:2px solid var(-
 .cell.win::after{content:"★";position:absolute;top:2px;right:5px;color:var(--gold);font-size:1.2rem;text-shadow:0 0 4px #000}
 .bar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .bar button{flex:1}
-#swap,#help{flex:1 0 100%}
+#swap,#help,#srcClose{flex:1 0 100%}#srcText{margin:4px 0;font-weight:600;font-size:1.15rem;text-align:center}
 #how h2{margin:0;color:var(--red);font:700 2rem/1.1 "Mountains of Christmas",Georgia,serif}
 #how ol{padding-left:22px}#how li{margin-bottom:8px}
 .cell.pick{outline:4px dashed var(--red);outline-offset:-4px}
@@ -75,7 +75,9 @@ h1{font:700 clamp(1.6rem,7.4vw,2.3rem)/1 "Mountains of Christmas",Georgia,serif;
 <div class="bar"><button class="quiet" id="swap"></button><button id="share"></button><button class="quiet" id="reset"></button><button class="quiet" id="help"></button></div>
 </section>
 </main>
+<input type="file" id="cam" accept="image/*" capture="user" hidden>
 <input type="file" id="file" accept="image/*" hidden>
+<dialog id="src"><p id="srcText"></p><div class="bar"><button id="useCam"></button><button id="useGal"></button><button class="quiet" id="srcClose"></button></div></dialog>
 <dialog id="view"><p id="viewText"></p><img id="viewImg" alt=""><div class="bar"><button id="retake"></button><button class="danger" id="remove"></button><button class="quiet" id="close"></button></div></dialog>
 <dialog id="how"><h2 id="howTitle"></h2><ol id="rules2"></ol><div class="bar"><button id="howClose"></button></div></dialog>
 <dialog id="out"><p id="outText"></p><img id="outImg" alt="Photo Bingo"><div class="bar"><button id="outClose"></button></div></dialog>
@@ -114,8 +116,8 @@ const ITEMS=[
 ["🎄","Selfie de 4 o más con el árbol","Selfie of 4+ with the tree"],
 ["✍️","Escribe con la mano izquierda","Is left-handed"]];
 const T={
-es:{other:"English",rules:["Busca a alguien que cumpla el reto y tómense una foto juntos.","Gana el primero que complete las 9 fotos.","¿Un reto imposible? Puedes cambiar uno, una sola vez.","Grita ¡BINGO! y muestra tu cartón."],name:"Tu nombre",go:"Crear mi cartón",share:"Compartir mi cartón",reset:"Cartón nuevo",retake:"Cambiar foto",remove:"Borrar",close:"Cerrar",help:"Reglas del juego",swap:"Cambiar un reto (1 vez)",cancel:"Cancelar cambio",pick:"Toca el reto que quieras cambiar",count:(n,p)=>`${n}: ${p}/9 fotos`,bingo:"¡BINGO!",full:"¡Cartón lleno! ¡Grítalo y muestra tu cartón!",hold:"Mantén presionada la imagen para guardarla o compartirla. Si no te deja, toma una captura de pantalla.",yes:"Sí, borrar",sure:"¿Borrar este cartón y todas sus fotos?",bad:"No se pudo abrir esa foto. Prueba con otra.",mem:"No se pudo guardar en este teléfono. No cierres la página."},
-en:{other:"Español",rules:["Find someone who matches the square and take a photo together.","The first to complete all 9 photos wins.","Stuck on a square? You can swap one, one time only.","Shout BINGO! and show your card."],name:"Your name",go:"Create my card",share:"Share my card",reset:"New card",retake:"Change photo",remove:"Delete",close:"Close",help:"Game rules",swap:"Swap a square (1 time)",cancel:"Cancel swap",pick:"Tap the square you want to swap",count:(n,p)=>`${n}: ${p}/9 photos`,bingo:"BINGO!",full:"Full card! Shout it and show your card!",hold:"Press and hold the image to save or share it. If that does not work, take a screenshot.",yes:"Yes, delete",sure:"Delete this card and all its photos?",bad:"Could not open that photo. Try another one.",mem:"Could not save on this phone. Keep this page open."}};
+es:{other:"English",rules:["Busca a alguien que cumpla el reto y tómense una foto juntos.","Gana el primero que complete las 9 fotos.","¿Un reto imposible? Puedes cambiar uno, una sola vez.","Grita ¡BINGO! y muestra tu cartón."],name:"Tu nombre",go:"Crear mi cartón",share:"Compartir mi cartón",reset:"Cartón nuevo",useCam:"📷 Cámara",useGal:"🖼️ Galería",retake:"Cambiar foto",remove:"Borrar",close:"Cerrar",help:"Reglas del juego",swap:"Cambiar un reto (1 vez)",cancel:"Cancelar cambio",pick:"Toca el reto que quieras cambiar",count:(n,p)=>`${n}: ${p}/9 fotos`,bingo:"¡BINGO!",full:"¡Cartón lleno! ¡Grítalo y muestra tu cartón!",hold:"Mantén presionada la imagen para guardarla o compartirla. Si no te deja, toma una captura de pantalla.",yes:"Sí, borrar",sure:"¿Borrar este cartón y todas sus fotos?",bad:"No se pudo abrir esa foto. Prueba con otra.",mem:"No se pudo guardar en este teléfono. No cierres la página."},
+en:{other:"Español",rules:["Find someone who matches the square and take a photo together.","The first to complete all 9 photos wins.","Stuck on a square? You can swap one, one time only.","Shout BINGO! and show your card."],name:"Your name",go:"Create my card",share:"Share my card",reset:"New card",useCam:"📷 Camera",useGal:"🖼️ Gallery",retake:"Change photo",remove:"Delete",close:"Close",help:"Game rules",swap:"Swap a square (1 time)",cancel:"Cancel swap",pick:"Tap the square you want to swap",count:(n,p)=>`${n}: ${p}/9 photos`,bingo:"BINGO!",full:"Full card! Shout it and show your card!",hold:"Press and hold the image to save or share it. If that does not work, take a screenshot.",yes:"Yes, delete",sure:"Delete this card and all its photos?",bad:"Could not open that photo. Try another one.",mem:"Could not save on this phone. Keep this page open."}};
 document.getElementById("snow").innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${10+i%4*4}px;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s">❄</i>`).join("");
 const $=id=>document.getElementById(id);
 let lang="es",state=null,swapping=false,active=0,warned=false;
@@ -134,8 +136,8 @@ function render(){
 const t=T[lang];document.documentElement.lang=lang;
 $("lang").textContent=t.other;$("nameLabel").textContent=t.name;$("go").textContent=t.go;
 for(const id of["rules","rules2"])$(id).replaceChildren(...t.rules.map(r=>{const li=document.createElement("li");li.textContent=r;return li}));
-for(const k of["share","reset","retake","remove","close"])$(k).textContent=t[k];
-$("winClose").textContent=$("howClose").textContent=$("outClose").textContent=$("askNo").textContent=t.close;$("askYes").textContent=t.yes;$("askText").textContent=t.sure;$("outText").textContent=t.hold;$("help").textContent=$("howTitle").textContent=t.help;$("start").hidden=!!state;$("game").hidden=!state;
+for(const k of["share","reset","retake","remove","close","useCam","useGal"])$(k).textContent=t[k];
+$("winClose").textContent=$("srcClose").textContent=$("howClose").textContent=$("outClose").textContent=$("askNo").textContent=t.close;$("askYes").textContent=t.yes;$("askText").textContent=t.sure;$("outText").textContent=t.hold;$("help").textContent=$("howTitle").textContent=t.help;$("start").hidden=!!state;$("game").hidden=!state;
 if(!state)return;
 const full=won();if(full)swapping=false;
 $("swap").hidden=!!state.swapped||full;$("swap").textContent=swapping?t.cancel:t.swap;
@@ -145,8 +147,9 @@ const b=document.createElement("button");b.className="cell"+(state.photos[i]?" d
 if(state.photos[i]){const im=new Image;im.src=state.photos[i];im.alt="";b.append(im)}
 const e=document.createElement("span");e.className="e";e.textContent=ITEMS[n][0];
 const s=document.createElement("span");s.className="t";s.textContent=label(i);b.append(e,s);
-b.onclick=()=>{if(swapping){if(!state.photos[i])swap(i);return}active=i;if(state.photos[i]){$("viewText").textContent=label(i);$("viewImg").src=state.photos[i];$("view").showModal()}else $("file").click()};
+b.onclick=()=>{if(swapping){if(!state.photos[i])swap(i);return}active=i;if(state.photos[i]){$("viewText").textContent=label(i);$("viewImg").src=state.photos[i];$("view").showModal()}else choose()};
 return b}))}
+function choose(){$("srcText").textContent=label(active);$("src").showModal()}
 function load(src){return new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src})}
 async function shrink(file){const u=URL.createObjectURL(file);try{const i=await load(u),k=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");
 c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.8)}finally{URL.revokeObjectURL(u)}}
@@ -158,11 +161,12 @@ $("lang").onclick=()=>{lang=lang==="es"?"en":"es";render()};
 $("go").onclick=async()=>{const name=$("name").value.trim();if(!name){$("name").focus();return}
 const a=ITEMS.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
 state={name,items:a.slice(0,9),photos:Array(9).fill(null)};render();await save()};
-$("file").onchange=async e=>{const f=e.target.files[0],slot=active;e.target.value="";if(!f)return;
+$("useCam").onclick=()=>{$("src").close();$("cam").click()};$("useGal").onclick=()=>{$("src").close();$("file").click()};$("srcClose").onclick=()=>$("src").close();
+$("cam").onchange=$("file").onchange=async e=>{const f=e.target.files[0],slot=active;e.target.value="";if(!f)return;
 const before=won();let p;try{p=await shrink(f)}catch(_){toast(T[lang].bad);return}
 state.photos[slot]=p;render();await save();
 if(won()&&!before){$("winTitle").textContent=T[lang].bingo;$("winText").textContent=T[lang].full;$("win").showModal();navigator.vibrate?.([200,100,400])}};
-$("retake").onclick=()=>{$("view").close();$("file").click()};
+$("retake").onclick=()=>{$("view").close();choose()};
 $("remove").onclick=async()=>{state.photos[active]=null;$("view").close();render();await save()};
 $("close").onclick=()=>$("view").close();$("winClose").onclick=()=>$("win").close();
 $("reset").onclick=()=>$("ask").showModal();$("askNo").onclick=()=>$("ask").close();$("outClose").onclick=()=>$("out").close();
