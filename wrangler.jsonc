@@ -1,0 +1,10 @@
+{
+  // Photo Bingo party game: one static page on Workers static assets (no script).
+  // Photos stay in each phone's IndexedDB; nothing is uploaded. Deploy: ./deploy.sh
+  "name": "photo-bingo",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "bingo.geekendzone.net", "custom_domain": true }],
+  "assets": { "directory": "./public" }
+}

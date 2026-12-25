@@ -1,0 +1,182 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Photo Bingo</title>
+<meta name="claude:search" content="A Christmas party photo bingo game for phones. Each guest enters a name, gets a random 3 by 3 card of people to find, and fills each square with a photo taken together. The first to complete all nine photos wins, and each player may swap one square once. Also a photo scavenger hunt or people bingo, in Spanish and English, on a dark green festive card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#0f3d2e;--panel:#fbf6ea;--ink:#23201a;--red:#b3262e;--gold:#e9b949;--line:#dccfb2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--panel);font:16px/1.4 system-ui,sans-serif;padding-block:14px 28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+main{max-width:560px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font:700 1.7rem/1.1 Georgia,serif;margin:0;color:var(--gold)}
+button{font:600 1rem system-ui,sans-serif;border:0;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:var(--ink)}
+button.quiet{background:transparent;color:var(--panel);border:1px solid #ffffff66}
+button.danger{background:var(--red);color:#fff}
+#start{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;margin-top:20px}
+#start ol{padding-left:20px}
+input[type=text]{width:100%;font-size:1.1rem;padding:12px;border:2px solid var(--line);border-radius:10px;margin:6px 0 14px}
+#start button{width:100%}
+#status{margin:10px 0;min-height:1.4em}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cell{position:relative;aspect-ratio:3/4;background:var(--panel);color:var(--ink);padding:4px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(.8rem,3.7vw,1.05rem);font-weight:600;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.cell .e{font-size:2.1rem;line-height:1}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell.done .t{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;padding:4px;font-size:.74rem}
+.cell.done .e{display:none}
+#start li{margin-bottom:8px}
+.cell.win{outline:4px solid var(--gold);outline-offset:-4px}
+.cell.win::after{content:"★";position:absolute;top:2px;right:5px;color:var(--gold);font-size:1.2rem;text-shadow:0 0 4px #000}
+.bar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.bar button{flex:1}
+#swap,#help{flex:1 0 100%}
+#how h2{margin:0;color:var(--red);font:700 2rem/1.1 "Mountains of Christmas",Georgia,serif}
+#how ol{padding-left:22px}#how li{margin-bottom:8px}
+.cell.pick{outline:4px dashed var(--red);outline-offset:-4px}
+dialog{border:0;border-radius:16px;padding:16px;width:min(92vw,460px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000b}
+dialog img{width:100%;max-height:55vh;object-fit:contain;border-radius:10px}
+dialog .bar button.quiet{color:var(--ink);border-color:var(--line)}
+#win,#out{text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--red);color:#fff;padding:14px;border-radius:10px;text-align:center}
+#win h2{font:700 3rem/1 Georgia,serif;color:var(--red);margin:10px 0}
+html{background:#0b2e22}
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22480%22%20height%3D%22150%22%20viewBox%3D%220%200%20480%20150%22%3E%3Cpath%20d%3D%22M0%2095Q120%2060%20240%2088T480%2078V150H0z%22%20fill%3D%22%23bcd9d2%22/%3E%3Crect%20x%3D%2256.8%22%20y%3D%2291.2%22%20width%3D%226.4%22%20height%3D%2214.4%22%20fill%3D%22%234a2f1d%22/%3E%3Cpath%20d%3D%22M60%2062.4l20.8%2030.400000000000002h-41.6z%22%20fill%3D%22%231d6b4c%22/%3E%3Cpath%20d%3D%22M60%2062.4l20.8%2030.400000000000002h-20.8z%22%20fill%3D%22%2315533a%22/%3E%3Cpath%20d%3D%22M60%2062.4l7.4879999999999995%2010.944q-7.4879999999999995%205.6000000000000005%20-14.975999999999999%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M60%2044.8l16.8%2030.400000000000002h-33.6z%22%20fill%3D%22%231d6b4c%22/%3E%3Cpath%20d%3D%22M60%2044.8l16.8%2030.400000000000002h-16.8z%22%20fill%3D%22%2315533a%22/%3E%3Cpath%20d%3D%22M60%2044.8l6.048%2010.944q-6.048%205.6000000000000005%20-12.096%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M60%2028.799999999999997l12.0%2030.400000000000002h-24.0z%22%20fill%3D%22%231d6b4c%22/%3E%3Cpath%20d%3D%22M60%2028.799999999999997l12.0%2030.400000000000002h-12.0z%22%20fill%3D%22%2315533a%22/%3E%3Cpath%20d%3D%22M60%2028.799999999999997l4.319999999999999%2010.944q-4.319999999999999%205.6000000000000005%20-8.639999999999999%200z%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22416.4%22%20y%3D%2281.6%22%20width%3D%227.2%22%20height%3D%2216.2%22%20fill%3D%22%234a2f1d%22/%3E%3Cpath%20d%3D%22M420%2049.199999999999996l23.400000000000002%2034.2h-46.800000000000004z%22%20fill%3D%22%231d6b4c%22/%3E%3Cpath%20d%3D%22M420%2049.199999999999996l23.400000000000002%2034.2h-23.400000000000002z%22%20fill%3D%22%2315533a%22/%3E%3Cpath%20d%3D%22M420%2049.199999999999996l8.424%2012.312q-8.424%206.3%20-16.848%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M420%2029.39999999999999l18.900000000000002%2034.2h-37.800000000000004z%22%20fill%3D%22%231d6b4c%22/%3E%3Cpath%20d%3D%22M420%2029.39999999999999l18.900000000000002%2034.2h-18.900000000000002z%22%20fill%3D%22%2315533a%22/%3E%3Cpath%20d%3D%22M420%2029.39999999999999l6.803999999999999%2012.312q-6.803999999999999%206.3%20-13.607999999999999%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M420%2011.399999999999991l13.5%2034.2h-27.0z%22%20fill%3D%22%231d6b4c%22/%3E%3Cpath%20d%3D%22M420%2011.399999999999991l13.5%2034.2h-13.5z%22%20fill%3D%22%2315533a%22/%3E%3Cpath%20d%3D%22M420%2011.399999999999991l4.859999999999999%2012.312q-4.859999999999999%206.3%20-9.719999999999999%200z%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22117.8%22%20y%3D%22103.2%22%20width%3D%224.4%22%20height%3D%229.9%22%20fill%3D%22%234a2f1d%22/%3E%3Cpath%20d%3D%22M120%2083.4l14.3%2020.900000000000002h-28.6z%22%20fill%3D%22%2323795a%22/%3E%3Cpath%20d%3D%22M120%2083.4l14.3%2020.900000000000002h-14.3z%22%20fill%3D%22%231a5f45%22/%3E%3Cpath%20d%3D%22M120%2083.4l5.148%207.524q-5.148%203.8500000000000005%20-10.296%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M120%2071.3l11.55%2020.900000000000002h-23.1z%22%20fill%3D%22%2323795a%22/%3E%3Cpath%20d%3D%22M120%2071.3l11.55%2020.900000000000002h-11.55z%22%20fill%3D%22%231a5f45%22/%3E%3Cpath%20d%3D%22M120%2071.3l4.158%207.524q-4.158%203.8500000000000005%20-8.316%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M120%2060.3l8.25%2020.900000000000002h-16.5z%22%20fill%3D%22%2323795a%22/%3E%3Cpath%20d%3D%22M120%2060.3l8.25%2020.900000000000002h-8.25z%22%20fill%3D%22%231a5f45%22/%3E%3Cpath%20d%3D%22M120%2060.3l2.9699999999999998%207.524q-2.9699999999999998%203.8500000000000005%20-5.9399999999999995%200z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M0%20118Q130%2092%20260%20114T480%20106V150H0z%22%20fill%3D%22%23fff%22/%3E%3Cg%20transform%3D%22translate%28330%2072%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2238%22%20r%3D%2219%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M0%2057a19%2019%200%200%200%2019-19a24%2024%200%200%201-19%2019z%22%20fill%3D%22%23cfe3e6%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2210%22%20r%3D%2213%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22-13%22%20y%3D%22-6%22%20width%3D%2226%22%20height%3D%224%22%20fill%3D%22%231d1d1d%22/%3E%3Crect%20x%3D%22-8%22%20y%3D%22-20%22%20width%3D%2216%22%20height%3D%2215%22%20fill%3D%22%231d1d1d%22/%3E%3Crect%20x%3D%22-8%22%20y%3D%22-10%22%20width%3D%2216%22%20height%3D%224%22%20fill%3D%22%23d3222d%22/%3E%3Ccircle%20cx%3D%22-4%22%20cy%3D%228%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%228%22%20r%3D%221.7%22/%3E%3Cpath%20d%3D%22M0%2011l10%203-10%201z%22%20fill%3D%22%23f28c28%22/%3E%3Cpath%20d%3D%22M-12%2019q12%208%2024%200l1%205q-13%208-26%200z%22%20fill%3D%22%23d3222d%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2233%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2241%22%20r%3D%221.8%22/%3E%3C/g%3E%3C/svg%3E") bottom center/max(100%,480px) auto no-repeat,radial-gradient(circle at 50% 0,#1f6a4d,#0b2e22 75%);padding-bottom:max(170px,33vw)!important}
+.lights{position:relative;height:44px;margin:-14px -50vw 0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%2244%22%20viewBox%3D%220%200%20160%2044%22%3E%3Cpath%20d%3D%22M0%206Q40%2026%2080%206Q120%2026%20160%206%22%20fill%3D%22none%22%20stroke%3D%22%2306170f%22%20stroke-width%3D%222.5%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2222%22%20r%3D%2213%22%20fill%3D%22%23ff4d4d%22%20opacity%3D%22.25%22/%3E%3Crect%20x%3D%2217%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%231b1b1b%22/%3E%3Cpath%20d%3D%22M15%2016q-3%209%205%2016q8-7%205-16z%22%20fill%3D%22%23ff4d4d%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2222%22%20r%3D%2213%22%20fill%3D%22%234db8ff%22%20opacity%3D%22.25%22/%3E%3Crect%20x%3D%2297%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%231b1b1b%22/%3E%3Cpath%20d%3D%22M95%2016q-3%209%205%2016q8-7%205-16z%22%20fill%3D%22%234db8ff%22/%3E%3C/svg%3E") top center repeat-x}
+.lights::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%2244%22%20viewBox%3D%220%200%20160%2044%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2222%22%20r%3D%2213%22%20fill%3D%22%23ffd23f%22%20opacity%3D%22.25%22/%3E%3Crect%20x%3D%2257%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%231b1b1b%22/%3E%3Cpath%20d%3D%22M55%2016q-3%209%205%2016q8-7%205-16z%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2222%22%20r%3D%2213%22%20fill%3D%22%235be37d%22%20opacity%3D%22.25%22/%3E%3Crect%20x%3D%22137%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%231b1b1b%22/%3E%3Cpath%20d%3D%22M135%2016q-3%209%205%2016q8-7%205-16z%22%20fill%3D%22%235be37d%22/%3E%3C/svg%3E") top center repeat-x;animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.45}}
+html{overflow-x:clip}body{overflow-x:clip}
+main{position:relative;z-index:1}
+h1{font:700 clamp(1.6rem,7.4vw,2.3rem)/1 "Mountains of Christmas",Georgia,serif;white-space:nowrap;text-shadow:0 2px 0 #06170f}
+#win h2{font-family:"Mountains of Christmas",Georgia,serif;font-size:3.6rem}
+#start,dialog{border:9px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px) border-box}
+#grid{padding:9px;border-radius:16px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px)}
+.cell{box-shadow:inset 0 0 0 2px var(--gold)}
+#go,#share,#winClose{background:var(--red);color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:#fff;font-style:normal;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.snow i{display:none}.lights::after{animation:none}}
+</style>
+<div class="lights" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+<header><h1>🎄 Photo Bingo</h1><button class="quiet" id="lang"></button></header>
+<section id="start" hidden>
+<ol id="rules"></ol>
+<label for="name" id="nameLabel"></label>
+<input type="text" id="name" maxlength="24" autocomplete="given-name">
+<button id="go"></button>
+</section>
+<section id="game" hidden>
+<div id="status" role="status"></div>
+<div id="grid"></div>
+<div class="bar"><button class="quiet" id="swap"></button><button id="share"></button><button class="quiet" id="reset"></button><button class="quiet" id="help"></button></div>
+</section>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="view"><p id="viewText"></p><img id="viewImg" alt=""><div class="bar"><button id="retake"></button><button class="danger" id="remove"></button><button class="quiet" id="close"></button></div></dialog>
+<dialog id="how"><h2 id="howTitle"></h2><ol id="rules2"></ol><div class="bar"><button id="howClose"></button></div></dialog>
+<dialog id="out"><p id="outText"></p><img id="outImg" alt="Photo Bingo"><div class="bar"><button id="outClose"></button></div></dialog>
+<dialog id="ask"><p id="askText"></p><div class="bar"><button class="danger" id="askYes"></button><button class="quiet" id="askNo"></button></div></dialog>
+<div id="toast" role="alert" hidden></div>
+<dialog id="win"><h2 id="winTitle"></h2><p id="winText"></p><div class="bar"><button id="winClose"></button></div></dialog>
+<script>
+// Edit this list to change the challenges: [emoji, Spanish, English]. Minimum 9.
+const ITEMS=[
+["🎂","Cumple años en tu mismo mes","Has a birthday in your month"],
+["🍦","Le gusta tu mismo sabor de helado","Likes your ice cream flavor"],
+["🌎","Nació en otro país","Was born in another country"],
+["🐶","Tiene mascota","Has a pet"],
+["🗣️","Habla otro idioma","Speaks another language"],
+["❄️","Nunca ha visto nieve","Has never seen snow"],
+["👫","Tiene tu mismo número de hermanos","Has as many siblings as you"],
+["🏙️","Ha vivido en tu misma ciudad","Has lived in the same city as you"],
+["🔤","Su nombre empieza con tu misma letra","Name starts with your letter"],
+["👕","Lleva tu mismo color de ropa","Is wearing your color"],
+["👁️","Tiene tu mismo color de ojos","Has your eye color"],
+["💍","Lleva más de 10 años de casado","Married for over 10 years"],
+["⚽","Practica o sigue tu mismo deporte","Shares your sport"],
+["🎸","Toca un instrumento","Plays an instrument"],
+["🤝","Lo conociste hoy o hace poco","You met today or recently"],
+["☕","Toma el café igual que tú","Takes coffee like you do"],
+["👟","Calza tu mismo número","Wears your shoe size"],
+["🎩","Te muestra un talento oculto","Shows you a hidden talent"],
+["🫔","Sabe hacer hallacas o tamales","Can make hallacas or tamales"],
+["👶","Te enseña una foto de cuando era niño","Shows you a childhood photo"],
+["🥂","Brinda contigo","Toasts with you"],
+["🎅","Lleva gorro o suéter navideño","Wears a Santa hat or sweater"],
+["👨‍🍳","Cocinó algo para hoy","Cooked something for today"],
+["🍰","Tiene tu mismo postre favorito","Shares your favorite dessert"],
+["⏳","Lo conoces hace más de 10 años","You have known for over 10 years"],
+["😜","Hace una cara loca contigo","Makes a silly face with you"],
+["🎄","Selfie de 4 o más con el árbol","Selfie of 4+ with the tree"],
+["✍️","Escribe con la mano izquierda","Is left-handed"]];
+const T={
+es:{other:"English",rules:["Busca a alguien que cumpla el reto y tómense una foto juntos.","Gana el primero que complete las 9 fotos.","¿Un reto imposible? Puedes cambiar uno, una sola vez.","Grita ¡BINGO! y muestra tu cartón."],name:"Tu nombre",go:"Crear mi cartón",share:"Compartir mi cartón",reset:"Cartón nuevo",retake:"Cambiar foto",remove:"Borrar",close:"Cerrar",help:"Reglas del juego",swap:"Cambiar un reto (1 vez)",cancel:"Cancelar cambio",pick:"Toca el reto que quieras cambiar",count:(n,p)=>`${n}: ${p}/9 fotos`,bingo:"¡BINGO!",full:"¡Cartón lleno! ¡Grítalo y muestra tu cartón!",hold:"Mantén presionada la imagen para guardarla o compartirla. Si no te deja, toma una captura de pantalla.",yes:"Sí, borrar",sure:"¿Borrar este cartón y todas sus fotos?",bad:"No se pudo abrir esa foto. Prueba con otra.",mem:"No se pudo guardar en este teléfono. No cierres la página."},
+en:{other:"Español",rules:["Find someone who matches the square and take a photo together.","The first to complete all 9 photos wins.","Stuck on a square? You can swap one, one time only.","Shout BINGO! and show your card."],name:"Your name",go:"Create my card",share:"Share my card",reset:"New card",retake:"Change photo",remove:"Delete",close:"Close",help:"Game rules",swap:"Swap a square (1 time)",cancel:"Cancel swap",pick:"Tap the square you want to swap",count:(n,p)=>`${n}: ${p}/9 photos`,bingo:"BINGO!",full:"Full card! Shout it and show your card!",hold:"Press and hold the image to save or share it. If that does not work, take a screenshot.",yes:"Yes, delete",sure:"Delete this card and all its photos?",bad:"Could not open that photo. Try another one.",mem:"Could not save on this phone. Keep this page open."}};
+document.getElementById("snow").innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${10+i%4*4}px;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s">❄</i>`).join("");
+const $=id=>document.getElementById(id);
+let lang="es",state=null,swapping=false,active=0,warned=false;
+
+// Photos stay on the player's phone (IndexedDB); nothing is uploaded.
+function store(mode,fn){return new Promise((ok,no)=>{const o=indexedDB.open("photo-bingo-3x3",1);
+o.onupgradeneeded=()=>o.result.createObjectStore("kv");o.onerror=()=>no(o.error);
+o.onsuccess=()=>{const db=o.result,tx=db.transaction("kv",mode),r=fn(tx.objectStore("kv"));
+tx.oncomplete=()=>{db.close();ok(r.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}}})}
+async function save(){try{await store("readwrite",s=>s.put(state,"card"))}catch(e){if(!warned){warned=true;toast(T[lang].mem)}}}
+
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,6000)}
+const won=()=>state.photos.every(Boolean);
+const label=i=>ITEMS[state.items[i]][lang==="es"?1:2];
+function render(){
+const t=T[lang];document.documentElement.lang=lang;
+$("lang").textContent=t.other;$("nameLabel").textContent=t.name;$("go").textContent=t.go;
+for(const id of["rules","rules2"])$(id).replaceChildren(...t.rules.map(r=>{const li=document.createElement("li");li.textContent=r;return li}));
+for(const k of["share","reset","retake","remove","close"])$(k).textContent=t[k];
+$("winClose").textContent=$("howClose").textContent=$("outClose").textContent=$("askNo").textContent=t.close;$("askYes").textContent=t.yes;$("askText").textContent=t.sure;$("outText").textContent=t.hold;$("help").textContent=$("howTitle").textContent=t.help;$("start").hidden=!!state;$("game").hidden=!state;
+if(!state)return;
+const full=won();if(full)swapping=false;
+$("swap").hidden=!!state.swapped||full;$("swap").textContent=swapping?t.cancel:t.swap;
+$("status").textContent=swapping?t.pick:t.count(state.name,state.photos.filter(Boolean).length);
+$("grid").replaceChildren(...state.items.map((n,i)=>{
+const b=document.createElement("button");b.className="cell"+(state.photos[i]?" done":"")+(full?" win":"")+(swapping&&!state.photos[i]?" pick":"");
+if(state.photos[i]){const im=new Image;im.src=state.photos[i];im.alt="";b.append(im)}
+const e=document.createElement("span");e.className="e";e.textContent=ITEMS[n][0];
+const s=document.createElement("span");s.className="t";s.textContent=label(i);b.append(e,s);
+b.onclick=()=>{if(swapping){if(!state.photos[i])swap(i);return}active=i;if(state.photos[i]){$("viewText").textContent=label(i);$("viewImg").src=state.photos[i];$("view").showModal()}else $("file").click()};
+return b}))}
+function load(src){return new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function shrink(file){const u=URL.createObjectURL(file);try{const i=await load(u),k=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");
+c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.8)}finally{URL.revokeObjectURL(u)}}
+
+async function swap(i){const free=ITEMS.map((_,n)=>n).filter(n=>!state.items.includes(n));state.items[i]=free[Math.floor(Math.random()*free.length)];state.swapped=true;swapping=false;render();await save()}
+$("help").onclick=()=>$("how").showModal();$("howClose").onclick=()=>$("how").close();
+$("swap").onclick=()=>{swapping=!swapping;render()};
+$("lang").onclick=()=>{lang=lang==="es"?"en":"es";render()};
+$("go").onclick=async()=>{const name=$("name").value.trim();if(!name){$("name").focus();return}
+const a=ITEMS.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+state={name,items:a.slice(0,9),photos:Array(9).fill(null)};render();await save()};
+$("file").onchange=async e=>{const f=e.target.files[0],slot=active;e.target.value="";if(!f)return;
+const before=won();let p;try{p=await shrink(f)}catch(_){toast(T[lang].bad);return}
+state.photos[slot]=p;render();await save();
+if(won()&&!before){$("winTitle").textContent=T[lang].bingo;$("winText").textContent=T[lang].full;$("win").showModal();navigator.vibrate?.([200,100,400])}};
+$("retake").onclick=()=>{$("view").close();$("file").click()};
+$("remove").onclick=async()=>{state.photos[active]=null;$("view").close();render();await save()};
+$("close").onclick=()=>$("view").close();$("winClose").onclick=()=>$("win").close();
+$("reset").onclick=()=>$("ask").showModal();$("askNo").onclick=()=>$("ask").close();$("outClose").onclick=()=>$("out").close();
+$("askYes").onclick=async()=>{$("ask").close();$("name").value=state.name;state=null;swapping=false;render();await save()};
+$("share").onclick=async()=>{
+const S=300,G=10,H=90,c=document.createElement("canvas"),x=c.getContext("2d");c.width=3*S+4*G;c.height=c.width+H;
+x.fillStyle="#0f3d2e";x.fillRect(0,0,c.width,c.height);x.fillStyle="#b3262e";x.fillRect(0,0,c.width,H);x.fillStyle="#fff";x.font='700 52px "Mountains of Christmas",Georgia,serif';x.textBaseline="middle";x.fillText("🎄 Photo Bingo · "+state.name,G*2,H/2+4,c.width-G*4);
+x.textAlign="center";
+for(let i=0;i<9;i++){const X=G+(i%3)*(S+G),Y=H+G+Math.floor(i/3)*(S+G);x.fillStyle="#fbf6ea";x.fillRect(X,Y,S,S);
+if(state.photos[i]){const m=await load(state.photos[i]),q=Math.min(m.width,m.height);x.drawImage(m,(m.width-q)/2,(m.height-q)/2,q,q,X,Y,S,S);x.fillStyle="#000b";x.fillRect(X,Y+S-40,S,40);x.fillStyle="#fff"}
+else{x.font="90px sans-serif";x.fillStyle="#23201a";x.fillText(ITEMS[state.items[i]][0],X+S/2,Y+S/2-10)}
+x.font="600 19px system-ui,sans-serif";x.fillText(label(i),X+S/2,Y+S-19,S-14)}
+$("outImg").src=c.toDataURL("image/jpeg",.88);$("out").showModal()};
+(async()=>{try{state=await store("readonly",s=>s.get("card"))||null}catch(_){}render()})();
+</script>
+
+</body></html>
